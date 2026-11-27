@@ -6,7 +6,7 @@
 <title>Рыбалка Вайфучан — Калькулятор и Справочник</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg-deep: #06060d;
@@ -20,19 +20,28 @@
   --neon-cyan: #3ddbff;
   --accent: #b44dff;
   --accent-soft: rgba(180, 77, 255, 0.16);
-  --radius-card: 22px;
+  --radius-card: 28px;
   --radius-pill: 999px;
+  --radius-input: 16px;
+  --radius-row: 22px;
+  --radius-thumb: 26px;
   --common: #8e8e93;
   --uncommon: #30d158;
   --rare: #3ddbff;
   --epic: #b44dff;
   --legendary: #ffd60a;
+  --font-body: "Chakra Petch", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Orbitron", "Chakra Petch", sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+* {
+  box-sizing: border-box; margin: 0; padding: 0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
 html { color-scheme: dark; }
 body {
   min-height: 100vh; background: var(--bg-deep); color: var(--text-primary);
-  line-height: 1.5; padding: 0 20px 72px; font-variant-numeric: tabular-nums;
+  line-height: 1.55; padding: 16px 28px 96px; font-variant-numeric: tabular-nums;
   overflow-x: hidden; position: relative;
 }
 body::before {
@@ -61,21 +70,33 @@ body::after {
 }
 @keyframes gridDrift { to { background-position: 56px 56px, 56px 56px; } }
 .container { max-width: 1080px; margin: 0 auto; position: relative; }
+
 header {
-  position: sticky; top: 0; z-index: 50; margin: 0 -20px 40px; padding: 20px;
-  background: rgba(6, 6, 13, 0.72);
-  backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border-bottom: 1px solid var(--border-glass);
+  position: sticky; top: 16px; z-index: 50;
+  margin: 0 0 56px;
+  padding: 22px 28px;
+  background: rgba(10, 10, 20, 0.78);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
 }
-header::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-pink), var(--neon-cyan), transparent);
-  background-size: 200% 100%; animation: borderFlow 6s linear infinite;
+header::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(120deg, rgba(180, 77, 255, 0.4), transparent 30%, transparent 70%, rgba(61, 219, 255, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
 }
-@keyframes borderFlow { to { background-position: 200% 0; } }
-.header-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.header-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+  position: relative;
+}
 h1 {
-  font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  font-weight: 800; letter-spacing: 0.01em; line-height: 1.25;
   background: linear-gradient(120deg, #ffffff 0%, #ffe0ec 15%, var(--neon-pink) 30%, var(--neon-purple) 50%, var(--neon-cyan) 70%, #ffffff 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -83,11 +104,12 @@ h1 {
   filter: drop-shadow(0 0 18px rgba(180, 77, 255, 0.35));
 }
 @keyframes titleShimmer { to { background-position: 250% 0; } }
-.subtitle { color: var(--text-secondary); font-size: 0.84rem; margin-top: 4px; letter-spacing: 0.01em; }
+.subtitle { color: var(--text-secondary); font-size: 0.86rem; margin-top: 8px; letter-spacing: 0.02em; }
+
 .tabs {
-  display: inline-flex; background: rgba(18, 18, 32, 0.6); padding: 4px;
+  display: inline-flex; background: rgba(18, 18, 32, 0.6); padding: 5px;
   border-radius: var(--radius-pill); border: 1px solid var(--border-glass);
-  margin-bottom: 32px; gap: 3px;
+  margin-bottom: 44px; gap: 4px;
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); position: relative;
 }
 .tabs::before {
@@ -97,10 +119,13 @@ h1 {
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
 }
+@keyframes borderFlow { to { background-position: 200% 0; } }
 .tab {
   background: transparent; border: none; color: var(--text-secondary);
-  padding: 9px 22px; border-radius: var(--radius-pill);
-  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  padding: 11px 26px; border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em;
+  cursor: pointer;
   transition: color 0.22s ease, background 0.22s ease, box-shadow 0.3s ease, transform 0.15s ease;
   white-space: nowrap; position: relative; z-index: 1;
 }
@@ -110,14 +135,16 @@ h1 {
   box-shadow: 0 4px 20px rgba(180, 77, 255, 0.55), 0 0 40px rgba(180, 77, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .tab:active { transform: scale(0.97); }
+
 .panel { display: none; }
 .panel.active { display: block; animation: fadeUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
 .controls {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px; background: var(--bg-card); padding: 24px;
+  gap: 22px; background: var(--bg-card); padding: 30px;
   border-radius: var(--radius-card); border: 1px solid var(--border-glass);
-  margin-bottom: 24px; align-items: end;
+  margin-bottom: 36px; align-items: end;
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   position: relative;
@@ -129,42 +156,61 @@ h1 {
   -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
 }
 label {
-  display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);
-  margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.09em;
+  display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-secondary);
+  margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.12em;
 }
 select, input[type="text"] {
-  width: 100%; padding: 11px 15px; background: rgba(0, 0, 0, 0.4);
-  color: var(--text-primary); border: 1px solid var(--border-glass);
-  border-radius: 13px; font-size: 0.92rem; outline: none;
+  width: 100%; padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-size: 0.94rem; letter-spacing: 0.01em;
+  outline: none;
   transition: border-color 0.2s, box-shadow 0.25s, background 0.2s;
 }
-select:hover, input[type="text"]:hover { background: rgba(0, 0, 0, 0.5); }
+select {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  padding-right: 52px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b44dff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  cursor: pointer;
+}
+select::-ms-expand { display: none; }
+select:hover, input[type="text"]:hover { background-color: rgba(0, 0, 0, 0.5); }
 select:focus, input[type="text"]:focus {
   border-color: var(--neon-purple);
   box-shadow: 0 0 0 3px var(--accent-soft), 0 0 24px rgba(180, 77, 255, 0.3);
-  background: rgba(0, 0, 0, 0.55);
+  background-color: rgba(0, 0, 0, 0.55);
 }
+select option { background: #14141f; color: var(--text-primary); }
+
 .alert-box {
   background: rgba(255, 214, 10, 0.06); border: 1px solid rgba(255, 214, 10, 0.22);
-  border-left: 3px solid var(--legendary); padding: 15px 20px;
-  border-radius: 16px; margin-bottom: 24px; font-size: 0.88rem; color: #ffe57f;
+  border-left: 3px solid var(--legendary); padding: 18px 24px;
+  border-radius: var(--radius-row); margin-bottom: 32px; font-size: 0.9rem; color: #ffe57f;
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 0 30px rgba(255, 214, 10, 0.08); animation: fadeUp 0.4s ease;
 }
-.stats-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+
+.stats-bar { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
 .stat-pill {
-  background: var(--bg-card); padding: 13px 20px; border-radius: var(--radius-pill);
-  border: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-secondary);
+  background: var(--bg-card); padding: 15px 24px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass); font-size: 0.9rem; color: var(--text-secondary);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   transition: all 0.25s ease; position: relative;
 }
 .stat-pill:hover { border-color: rgba(180, 77, 255, 0.4); box-shadow: 0 0 22px rgba(180, 77, 255, 0.2); }
 .stat-pill b { color: var(--text-primary); font-weight: 700; }
-.drop-list { display: flex; flex-direction: column; gap: 9px; }
+
+.drop-list { display: flex; flex-direction: column; gap: 14px; }
 .drop-row {
-  background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 16px;
-  padding: 15px 20px; display: flex; align-items: center; justify-content: space-between;
-  gap: 16px;
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-row);
+  padding: 20px 26px; display: flex; align-items: center; justify-content: space-between;
+  gap: 22px;
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   position: relative; overflow: hidden;
@@ -181,7 +227,7 @@ select:focus, input[type="text"]:focus {
 .drop-row:nth-child(9) { animation-delay: 160ms; }
 .drop-row:nth-child(10) { animation-delay: 180ms; }
 .drop-row::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
   background: linear-gradient(180deg, var(--neon-purple), var(--neon-pink));
   opacity: 0; transition: opacity 0.3s;
 }
@@ -191,7 +237,16 @@ select:focus, input[type="text"]:focus {
   box-shadow: 0 0 32px rgba(180, 77, 255, 0.18), inset 0 0 20px rgba(180, 77, 255, 0.05);
 }
 .drop-row:hover::before { opacity: 1; }
-.bar-wrap { flex: 1; background: rgba(255, 255, 255, 0.06); height: 6px; border-radius: 99px; overflow: hidden; position: relative; }
+.drop-info {
+  display: flex; align-items: center; gap: 18px;
+  flex-shrink: 0; min-width: 0;
+}
+.drop-info b { font-size: 1rem; letter-spacing: 0.01em; }
+
+.bar-wrap {
+  flex: 1; background: rgba(255, 255, 255, 0.06);
+  height: 8px; border-radius: 99px; overflow: hidden; position: relative;
+}
 .bar-fill {
   height: 100%; border-radius: 99px;
   background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-cyan), var(--neon-purple));
@@ -199,10 +254,14 @@ select:focus, input[type="text"]:focus {
   box-shadow: 0 0 12px currentColor; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes barShimmer { to { background-position: 300% 0; } }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; margin-top: 24px; perspective: 1200px; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px; margin-top: 32px; perspective: 1200px;
+}
 .card {
   position: relative; background: var(--bg-card); border: 1px solid var(--border-glass);
-  border-radius: var(--radius-card); padding: 22px; display: flex; flex-direction: column;
+  border-radius: var(--radius-card); padding: 28px; display: flex; flex-direction: column;
   justify-content: space-between;
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   overflow: hidden; transform-style: preserve-3d; will-change: transform;
@@ -221,9 +280,6 @@ select:focus, input[type="text"]:focus {
 .card:nth-child(10) { animation-delay: 360ms; }
 .card:nth-child(11) { animation-delay: 400ms; }
 .card:nth-child(12) { animation-delay: 440ms; }
-.card:nth-child(13) { animation-delay: 480ms; }
-.card:nth-child(14) { animation-delay: 520ms; }
-.card:nth-child(15) { animation-delay: 560ms; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .card::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
@@ -242,24 +298,42 @@ select:focus, input[type="text"]:focus {
   background: var(--bg-elevated); border-color: rgba(180, 77, 255, 0.35);
   box-shadow: 0 22px 60px rgba(180, 77, 255, 0.22), 0 0 0 1px rgba(180, 77, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+
 .badge {
-  font-size: 0.68rem; padding: 3px 10px; border-radius: var(--radius-pill);
-  font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.72rem; padding: 4px 12px; border-radius: var(--radius-pill);
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   border: 1px solid currentColor; transition: box-shadow 0.25s;
+  flex-shrink: 0;
 }
 .badge:hover { box-shadow: 0 0 14px currentColor; }
-.best-combo { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--border-glass); font-size: 0.84rem; color: var(--text-secondary); position: relative; }
+
+.best-combo {
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-glass);
+  font-size: 0.86rem; color: var(--text-secondary); position: relative; line-height: 1.55;
+}
 .best-combo b { color: var(--text-primary); }
+
 .fish-thumb {
-  width: 84px; height: 84px; display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 14px;
-  background: radial-gradient(circle at 50% 40%, rgba(180, 77, 255, 0.15), transparent 70%), rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-glass); border-radius: 20px; padding: 8px;
-  overflow: hidden; position: relative; transition: box-shadow 0.3s, border-color 0.3s;
+  width: 92px; height: 92px; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  background: radial-gradient(circle at 50% 40%, rgba(180, 77, 255, 0.18), transparent 70%), rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-thumb); padding: 10px;
+  overflow: hidden; position: relative;
+  box-shadow: 0 0 0 1px rgba(180, 77, 255, 0.08);
+  transition: box-shadow 0.3s, border-color 0.3s;
 }
 .card:hover .fish-thumb { border-color: rgba(180, 77, 255, 0.4); box-shadow: 0 0 24px rgba(180, 77, 255, 0.3); }
-.fish-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 0 8px rgba(180, 77, 255, 0.25)); }
+.fish-thumb img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  border-radius: 16px;
+  filter: drop-shadow(0 0 8px rgba(180, 77, 255, 0.25));
+}
+
 .card-header { flex-direction: column !important; align-items: center !important; text-align: center !important; }
+.card-header > div { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
 .r-Обычная { color: var(--common); }
 .bg-Обычная { background: rgba(142,142,147,0.18); color: var(--common); }
 .fill-Обычная { background: var(--common); color: var(--common); }
@@ -275,12 +349,28 @@ select:focus, input[type="text"]:focus {
 .r-Легендарная { color: var(--legendary); }
 .bg-Легендарная { background: rgba(255,214,10,0.14); color: var(--legendary); }
 .fill-Легендарная { background: var(--legendary); color: var(--legendary); }
+
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--neon-purple), var(--neon-pink)); border-radius: 99px; border: 2px solid var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-purple), var(--neon-pink));
+  border-radius: 99px; border: 2px solid var(--bg-deep);
+}
+
+@media (max-width: 600px) {
+  body { padding: 12px 16px 64px; }
+  header { padding: 18px 20px; top: 12px; }
+  .controls { padding: 22px; gap: 18px; }
+  .card { padding: 22px; }
+  .drop-row { padding: 16px 18px; gap: 14px; flex-wrap: wrap; }
+  .drop-info { gap: 14px; }
+  .bar-wrap { min-width: 100px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, header::after, .tabs::before,
-  h1, .bar-fill, .card, .drop-row, .panel.active, .tab { animation: none !important; transition: none !important; }
+  body::before, body::after, h1, .bar-fill, .card, .drop-row, .panel.active, .tab {
+    animation: none !important; transition: none !important;
+  }
   .card { transform: none !important; }
 }
 </style>
@@ -290,7 +380,7 @@ select:focus, input[type="text"]:focus {
   <header>
     <div class="header-inner">
       <div>
-        <h1>Рыбалка Вайфучан — Гайд &amp; Калькулятор</h1>
+        <h1>Рыбалка Вайфучан</h1>
         <div class="subtitle" id="statusText">Загрузка данных…</div>
       </div>
     </div>
@@ -306,6 +396,7 @@ select:focus, input[type="text"]:focus {
     <div class="controls">
       <div><label>Время суток</label>
         <select id="selTime" onchange="renderCalc()">
+          <option value="Любое">🕐 Любое время</option>
           <option value="Утро">🌅 Утро</option>
           <option value="День">☀️ День</option>
           <option value="Вечер">🌇 Вечер</option>
@@ -314,6 +405,7 @@ select:focus, input[type="text"]:focus {
       </div>
       <div><label>Наживка</label>
         <select id="selBait" onchange="renderCalc()">
+          <option value="Любое">🎣 Любая наживка</option>
           <option value="Магнит" selected>🧲 Магнит</option>
           <option value="Лунная приманка">🌙 Лунная приманка</option>
           <option value="Криль">🦐 Криль</option>
@@ -347,40 +439,39 @@ select:focus, input[type="text"]:focus {
       <div style="grid-column: 1 / -1;">
         <label for="fishSearch">Найди рыбу или сокровище — введи название</label>
         <input type="text" id="fishSearch" placeholder="Начни вводить название, например «карп»…" oninput="filterFishOptions()" autocomplete="off">
-        <div style="margin-top:12px;">
+        <div style="margin-top:22px;">
           <label for="selFish">Или выбери из списка</label>
           <select id="selFish" onchange="onFishSelect()"></select>
         </div>
       </div>
     </div>
     <div id="revCard"></div>
-    <div id="revRows" class="drop-list" style="margin-top:16px;"></div>
+    <div id="revRows" class="drop-list" style="margin-top:24px;"></div>
   </div>
 
   <div id="pDex" class="panel">
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-      <input type="text" id="qSearch" placeholder="Поиск по названию…" oninput="renderDex()" style="flex:1; min-width:200px;">
-      <select id="qRar" onchange="renderDex()" style="width:190px;">
-        <option value="Все">Все редкости</option>
-        <option value="Легендарная">🟡 Легендарная</option>
-        <option value="Эпическая">🟣 Эпическая</option>
-        <option value="Редкая">🔵 Редкая</option>
-        <option value="Необычная">🟢 Необычная</option>
-        <option value="Обычная">⚪ Обычная</option>
-      </select>
+    <div class="controls">
+      <div>
+        <label for="qSearch">Поиск по названию</label>
+        <input type="text" id="qSearch" placeholder="Начни вводить название…" oninput="renderDex()" autocomplete="off">
+      </div>
+      <div>
+        <label for="qRar">Редкость</label>
+        <select id="qRar" onchange="renderDex()">
+          <option value="Все">Все редкости</option>
+          <option value="Легендарная">🟡 Легендарная</option>
+          <option value="Эпическая">🟣 Эпическая</option>
+          <option value="Редкая">🔵 Редкая</option>
+          <option value="Необычная">🟢 Необычная</option>
+          <option value="Обычная">⚪ Обычная</option>
+        </select>
+      </div>
     </div>
     <div id="dexGrid" class="grid"></div>
   </div>
 </div>
 
 <script>
-/* ═══════════════════════════════════════════════
-   ЗАГРУЗКА ДАННЫХ ЧЕРЕЗ СВОЙ CLOUDFLARE WORKER
-   ─────────────────────────────────────────────
-   Worker принимает ?url=<encoded> и проксирует запрос
-   на серверной стороне, добавляя CORS-заголовки.
-   Никаких сторонних прокси и JSONP-костылей.
-   ═══════════════════════════════════════════════ */
 const WORKER_URL = "https://icy-pine-f804.glazunov-mikhail2013.workers.dev/";
 const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXiFLUMG-vxqP2_TuYsDuSuCxU2sZ1JNmVEgTq9rvwPjEqNcYDZ4bT8Tx_xkYtVjSCRKRPImVRwU0D/pub?gid=235959870&single=true&output=csv";
 
@@ -423,7 +514,6 @@ const DB = RAW.map(s => { const [name, rar, time, bait] = s.split('|'); return {
 const RMAP = {}; DB.forEach(x => RMAP[x.name.toLowerCase()] = x.rar);
 let logs = [];
 
-/* ── Утилиты ── */
 function thumbHtml(name) {
   return `<div class="fish-thumb"><span>🐟</span><img src="img/${encodeURIComponent(name)}.webp" onload="this.previousElementSibling.remove()" onerror="this.remove()"></div>`;
 }
@@ -436,55 +526,90 @@ function setTab(id) {
   if (id === 'dex') renderDex();
 }
 
-/* ── Калькулятор ── */
 function renderCalc() {
   const t = document.getElementById('selTime').value;
   const b = document.getElementById('selBait').value;
   const c = document.getElementById('selChum').value;
+
   const hb = document.getElementById('hintBox');
   let h = "";
-  if (b === "Лунная приманка" && t !== "Ночь") h = "⚠️ <b>Лунная приманка</b> работает полноценно только <b>Ночью</b>.";
-  if (b === "Криль" && t !== "Утро") h = "⚠️ <b>Криль</b> предназначен для ловли <b>Утром</b> (Голубой кит, Тюлень).";
-  if (b === "Перламутровая" || b === "Светлячок") h = "💡 <b>Перламутровая</b> и <b>Светлячок</b> в текущей версии игры не дают бонуса (задуманы под Шайни).";
+  if (b === "Лунная приманка" && t !== "Ночь" && t !== "Любое") {
+    h = "⚠️ <b>Лунная приманка</b> работает полноценно только <b>Ночью</b>.";
+  } else if (b === "Криль" && t !== "Утро" && t !== "Любое") {
+    h = "⚠️ <b>Криль</b> предназначен для ловли <b>Утром</b> (Голубой кит, Тюлень).";
+  } else if (b === "Перламутровая" || b === "Светлячок") {
+    h = "💡 <b>Перламутровая</b> и <b>Светлячок</b> в текущей версии игры не дают бонуса (задуманы под Шайни).";
+  }
   hb.style.display = h ? 'block' : 'none';
   hb.innerHTML = h;
 
   const pEl = document.getElementById('calcPills');
   const rEl = document.getElementById('calcRows');
-  if (!logs.length) { pEl.innerHTML = `<div class="stat-pill">⏳ Данные ещё не загружены — проверь доступ к таблице.</div>`; rEl.innerHTML = ""; return; }
+  if (!logs.length) {
+    pEl.innerHTML = `<div class="stat-pill">⏳ Данные ещё не загружены — проверь доступ к таблице.</div>`;
+    rEl.innerHTML = "";
+    return;
+  }
+
+  const isAnyTime = (t === "Любое");
+  const isAnyBait = (b === "Любое");
+  const isAnyChum = (c === "Любая");
 
   const f = logs.filter(r =>
-    r.t.toLowerCase() === t.toLowerCase() &&
-    r.b.toLowerCase() === b.toLowerCase() &&
-    (c === "Любая" || r.c.toLowerCase() === c.toLowerCase())
+    (isAnyTime || r.t.toLowerCase() === t.toLowerCase()) &&
+    (isAnyBait || r.b.toLowerCase() === b.toLowerCase()) &&
+    (isAnyChum || r.c.toLowerCase() === c.toLowerCase())
   );
-  if (!f.length) { pEl.innerHTML = `<div class="stat-pill">Замеров: <b>0</b> (попробуй выбрать «Все прикормки»)</div>`; rEl.innerHTML = ""; return; }
 
-  let ch = 0, sh = 0; const cnt = {};
-  f.forEach(r => { cnt[r.u] = (cnt[r.u] || 0) + 1; if (r.ch) ch++; if (r.sh) sh++; });
+  if (!f.length) {
+    pEl.innerHTML = `<div class="stat-pill">Замеров: <b>0</b> (попробуй «Все прикормки» или «Любое время / наживку»)</div>`;
+    rEl.innerHTML = "";
+    return;
+  }
+
+  let ch = 0, sh = 0;
+  const cnt = {};
+  f.forEach(r => {
+    cnt[r.u] = (cnt[r.u] || 0) + 1;
+    if (r.ch) ch++;
+    if (r.sh) sh++;
+  });
+
+  const timeDesc = isAnyTime ? "все времена" : t;
+  const baitDesc = isAnyBait ? "все наживки" : b;
+  const chumDesc = isAnyChum ? "все прикормки" : c;
+
+  const filterPill = (isAnyTime || isAnyBait || isAnyChum)
+    ? `<div class="stat-pill">🔎 <b>${timeDesc}</b> · <b>${baitDesc}</b> · <b>${chumDesc}</b></div>`
+    : "";
 
   pEl.innerHTML = `
+    ${filterPill}
     <div class="stat-pill">Выборка: <b>${f.length} забросов</b></div>
     <div class="stat-pill">📦 Сундук: <b>${(ch / f.length * 100).toFixed(1)}%</b> (${ch})</div>
     <div class="stat-pill">✨ Шайни: <b>${(sh / f.length * 100).toFixed(1)}%</b> (${sh})</div>
+    <div class="stat-pill">🐟 Видов: <b>${Object.keys(cnt).length}</b></div>
   `;
 
   const srt = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
   const mx = srt[0][1];
+
   rEl.innerHTML = srt.map(([nm, n]) => {
     const pct = (n / f.length * 100).toFixed(1);
     const rar = RMAP[nm.toLowerCase()] || "Обычная";
     const w = Math.round(n / mx * 100);
     return `
       <div class="drop-row">
-        <div><span class="badge bg-${rar}">${rar}</span> <b>${nm}</b></div>
+        <div class="drop-info">
+          <span class="badge bg-${rar}">${rar}</span>
+          <b>${nm}</b>
+        </div>
         <div class="bar-wrap"><div class="bar-fill fill-${rar}" style="width:${w}%"></div></div>
         <div class="r-${rar}">${pct}% (${n})</div>
       </div>`;
   }).join('');
 }
 
-/* ── Поиск на вкладке «Где ловить рыбу» ── */
 function filterFishOptions() {
   const q = document.getElementById('fishSearch').value.toLowerCase().trim();
   const sel = document.getElementById('selFish');
@@ -523,11 +648,17 @@ function renderRev() {
       <div class="card-header" style="margin-bottom:0">
         ${thumbHtml(item.name)}
         <div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
-            <b class="r-${item.rar}" style="font-size:1.15rem">${item.name}</b>
+          <div style="display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <b class="r-${item.rar}" style="font-size:1.25rem; font-family: var(--font-display); letter-spacing: 0.02em;">${item.name}</b>
             <span class="badge bg-${item.rar}">${item.rar}</span>
           </div>
-          <div style="margin-top:6px;">🕒 Время: <b>${item.time}</b> • 🪝 Наживка: <b>${item.bait}</b> • 📊 Поймано в логах: <b>${totalCaught} раз</b></div>
+          <div style="margin-top:10px; color: var(--text-secondary);">
+            🕒 Время: <b style="color: var(--text-primary);">${item.time}</b>
+            &nbsp;•&nbsp;
+            🪝 Наживка: <b style="color: var(--text-primary);">${item.bait}</b>
+            &nbsp;•&nbsp;
+            📊 Поймано: <b style="color: var(--text-primary);">${totalCaught} раз</b>
+          </div>
         </div>
       </div>
     </div>`;
@@ -556,7 +687,6 @@ function renderRev() {
     </div>`).join('');
 }
 
-/* ── Справочник ── */
 function renderDex() {
   const q = document.getElementById('qSearch').value.toLowerCase().trim();
   const rf = document.getElementById('qRar').value;
@@ -589,14 +719,14 @@ function renderDex() {
             <div class="card-header">
               ${thumbHtml(i.name)}
               <div>
-                <div class="r-${i.rar}" style="font-weight:700">${i.name}</div>
+                <div class="r-${i.rar}" style="font-weight:700; font-size:1.05rem; font-family: var(--font-display); letter-spacing: 0.02em;">${i.name}</div>
                 <span class="badge bg-${i.rar}">${i.rar}</span>
               </div>
             </div>
-            <div style="margin-top:8px;">
-              <div>🕒 <b>Время:</b> ${i.time}</div>
-              <div>🪝 <b>Наживка:</b> ${i.bait}</div>
-              <div>📊 <b>Поймано:</b> ${tot[u] || 0} раз</div>
+            <div style="margin-top:14px; color: var(--text-secondary); line-height:1.7;">
+              <div>🕒 <b style="color:var(--text-primary);">Время:</b> ${i.time}</div>
+              <div>🪝 <b style="color:var(--text-primary);">Наживка:</b> ${i.bait}</div>
+              <div>📊 <b style="color:var(--text-primary);">Поймано:</b> ${tot[u] || 0} раз</div>
             </div>
           </div>
           <div class="best-combo">🔥 <b>Топ:</b> ${bk}</div>
@@ -604,7 +734,6 @@ function renderDex() {
     }).join('');
 }
 
-/* ── Парсер CSV ── */
 function parseRawText(raw) {
   const clean = raw.replace(/^\uFEFF/, '');
   const lines = clean.split(/\r?\n/);
@@ -644,7 +773,6 @@ function applyData(parsed, sourceLabel) {
   return true;
 }
 
-/* ── Загрузка через свой Cloudflare Worker ── */
 async function loadFromGoogleSheets() {
   const proxiedUrl = `${WORKER_URL}?url=${encodeURIComponent(PUBLISHED_CSV_URL)}&_=${Date.now()}`;
   try {
@@ -668,7 +796,6 @@ async function loadFromGoogleSheets() {
   return false;
 }
 
-/* ── 3D-наклон карточек ── */
 document.addEventListener('mousemove', e => {
   const card = e.target.closest('.card');
   if (!card) return;
@@ -684,7 +811,6 @@ document.addEventListener('mouseout', e => {
   if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
 }, true);
 
-/* ── Инициализация ── */
 document.getElementById('selFish').innerHTML = DB
   .map(x => `<option value="${x.name}">${x.name} (${x.rar})</option>`).join('');
 
