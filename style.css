@@ -35,6 +35,7 @@
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html { color-scheme: dark; }
@@ -86,15 +87,9 @@ body::after {
   100% { transform: translate(3%, 4%) scale(1.05); }
 }
 
-@keyframes gridDrift {
-  to { background-position: 56px 56px, 56px 56px; }
-}
+@keyframes gridDrift { to { background-position: 56px 56px, 56px 56px; } }
 
-.container {
-  max-width: 1080px;
-  margin: 0 auto;
-  position: relative;
-}
+.container { max-width: 1080px; margin: 0 auto; position: relative; }
 
 /* ── Шапка ── */
 header {
@@ -277,6 +272,10 @@ h1 {
   pointer-events: none;
 }
 
+.search-wrap { grid-column: 1 / -1; }
+.sel-wrap { margin-top: 22px; }
+.gap-top { margin-top: 24px; }
+
 label {
   display: block;
   font-size: 0.74rem;
@@ -372,17 +371,10 @@ select option {
   box-shadow: 0 0 22px rgba(180, 77, 255, 0.2);
 }
 
-.stat-pill b {
-  color: var(--text-primary);
-  font-weight: 700;
-}
+.stat-pill b { color: var(--text-primary); font-weight: 700; }
 
 /* ── Строки списка ── */
-.drop-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+.drop-list { display: flex; flex-direction: column; gap: 14px; }
 
 .drop-row {
   background: var(--bg-card);
@@ -415,9 +407,7 @@ select option {
 .drop-row::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  left: 0; top: 0; bottom: 0;
   width: 3px;
   background: linear-gradient(180deg, var(--neon-purple), var(--neon-pink));
   opacity: 0;
@@ -443,10 +433,7 @@ select option {
   min-width: 0;
 }
 
-.drop-info b {
-  font-size: 1rem;
-  letter-spacing: 0.01em;
-}
+.drop-info b { font-size: 1rem; letter-spacing: 0.01em; }
 
 .bar-wrap {
   flex: 1;
@@ -623,6 +610,47 @@ select option {
   gap: 14px;
 }
 
+/* ── Карточка на вкладке «Где ловить рыбу» ── */
+.rev-card .card-header { margin-bottom: 0; }
+.rev-inner { display: flex; flex-direction: column; align-items: center; }
+.rev-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rev-title {
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+.rev-meta {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  font-size: 0.9rem;
+}
+.rev-meta b { color: var(--text-primary); }
+
+/* ── Карточка справочника ── */
+.dex-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+.dex-meta {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.dex-meta b { color: var(--text-primary); }
+
 /* ── Редкости ── */
 .r-Обычная { color: var(--common); }
 .bg-Обычная { background: rgba(142, 142, 147, 0.18); color: var(--common); }
@@ -653,18 +681,238 @@ select option {
   border: 2px solid var(--bg-deep);
 }
 
-/* ── Адаптив ── */
-@media (max-width: 600px) {
-  body { padding: 12px 16px 64px; }
-  header { padding: 18px 20px; top: 12px; }
-  .controls { padding: 22px; gap: 18px; }
-  .card { padding: 22px; }
-  .drop-row { padding: 16px 18px; gap: 14px; flex-wrap: wrap; }
-  .drop-info { gap: 14px; }
-  .bar-wrap { min-width: 100px; }
+/* ═══════════════════════════════════════════════
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+   ═══════════════════════════════════════════════ */
+
+/* Планшеты */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
 }
 
-/* ── Уважение к reduced motion ── */
+/* Телефоны */
+@media (max-width: 600px) {
+  :root {
+    --radius-card: 22px;
+    --radius-row: 18px;
+    --radius-thumb: 20px;
+  }
+
+  body {
+    padding: 10px 14px 64px;
+  }
+
+  header {
+    top: 8px;
+    padding: 16px 18px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-size: 1.08rem;
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+    margin-top: 6px;
+  }
+
+  /* Горизонтальный скролл табов */
+  .tabs {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-bottom: 28px;
+    padding: 4px;
+    gap: 3px;
+    border: 1px solid var(--border-glass);
+    box-sizing: border-box;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs::before { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    font-size: 0.82rem;
+  }
+
+  /* Фильтры в один столбец */
+  .controls {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .sel-wrap { margin-top: 18px; }
+
+  label {
+    font-size: 0.68rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  select,
+  input[type="text"] {
+    padding: 12px 15px;
+    font-size: 0.92rem;
+  }
+
+  select {
+    padding-right: 42px;
+    background-position: right 14px center;
+  }
+
+  .alert-box {
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    margin-bottom: 22px;
+  }
+
+  .stats-bar {
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .stat-pill {
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+
+  /* Строки списка: две зоны */
+  .drop-list { gap: 10px; }
+
+  .drop-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 10px 14px;
+    padding: 14px 16px;
+    align-items: center;
+  }
+
+  .drop-row > div:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .drop-row > div:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .drop-row > .bar-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    height: 6px;
+  }
+
+  .drop-info {
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+
+  .drop-info b {
+    font-size: 0.92rem;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  /* Карточки справочника — 1 колонка */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .fish-thumb {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    padding: 7px;
+    border-radius: 18px;
+  }
+
+  .badge {
+    font-size: 0.64rem;
+    padding: 3px 9px;
+    letter-spacing: 0.05em;
+  }
+
+  .best-combo {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 0.8rem;
+  }
+
+  .card-header > div { gap: 10px; }
+
+  .rev-title { font-size: 1.1rem; }
+  .rev-meta {
+    font-size: 0.84rem;
+    gap: 4px 12px;
+  }
+  .dex-title { font-size: 0.98rem; }
+  .dex-meta {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 380px) {
+  body { padding: 8px 12px 56px; }
+
+  header {
+    top: 6px;
+    padding: 14px 15px;
+    margin-bottom: 22px;
+  }
+
+  h1 { font-size: 1rem; }
+  .subtitle { font-size: 0.74rem; }
+
+  .tab {
+    padding: 8px 13px;
+    font-size: 0.78rem;
+  }
+
+  .controls { padding: 16px; gap: 14px; }
+
+  .card { padding: 16px; }
+  .fish-thumb { width: 56px; height: 56px; }
+
+  .drop-row { padding: 12px 14px; gap: 8px 12px; }
+  .drop-info b { font-size: 0.88rem; }
+  .drop-row > div:last-child { font-size: 0.82rem; }
+
+  .best-combo { font-size: 0.78rem; }
+  .stat-pill { padding: 9px 14px; font-size: 0.78rem; }
+}
+
+/* Уважение к reduced motion */
 @media (prefers-reduced-motion: reduce) {
   body::before,
   body::after,

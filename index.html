@@ -75,17 +75,17 @@
   <!-- ВКЛАДКА 2 -->
   <div id="pRev" class="panel">
     <div class="controls">
-      <div style="grid-column: 1 / -1;">
+      <div class="search-wrap">
         <label for="fishSearch">Найди рыбу или сокровище — введи название</label>
         <input type="text" id="fishSearch" placeholder="Начни вводить название, например «карп»…" oninput="filterFishOptions()" autocomplete="off">
-        <div style="margin-top:22px;">
+        <div class="sel-wrap">
           <label for="selFish">Или выбери из списка</label>
           <select id="selFish" onchange="onFishSelect()"></select>
         </div>
       </div>
     </div>
     <div id="revCard"></div>
-    <div id="revRows" class="drop-list" style="margin-top:24px;"></div>
+    <div id="revRows" class="drop-list gap-top"></div>
   </div>
 
   <!-- ВКЛАДКА 3 -->
@@ -284,20 +284,18 @@ function renderRev() {
   const totalCaught = logs.filter(r => r.u.toLowerCase() === item.name.toLowerCase()).length;
 
   cardEl.innerHTML = `
-    <div class="card">
-      <div class="card-header" style="margin-bottom:0">
+    <div class="card rev-card">
+      <div class="card-header">
         ${thumbHtml(item.name)}
-        <div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;">
-            <b class="r-${item.rar}" style="font-size:1.25rem; font-family: var(--font-display); letter-spacing: 0.02em;">${item.name}</b>
+        <div class="rev-inner">
+          <div class="rev-title-row">
+            <b class="rev-title r-${item.rar}">${item.name}</b>
             <span class="badge bg-${item.rar}">${item.rar}</span>
           </div>
-          <div style="margin-top:10px; color: var(--text-secondary);">
-            🕒 Время: <b style="color: var(--text-primary);">${item.time}</b>
-            &nbsp;•&nbsp;
-            🪝 Наживка: <b style="color: var(--text-primary);">${item.bait}</b>
-            &nbsp;•&nbsp;
-            📊 Поймано: <b style="color: var(--text-primary);">${totalCaught} раз</b>
+          <div class="rev-meta">
+            <span>🕒 Время: <b>${item.time}</b></span>
+            <span>🪝 Наживка: <b>${item.bait}</b></span>
+            <span>📊 Поймано: <b>${totalCaught} раз</b></span>
           </div>
         </div>
       </div>
@@ -321,7 +319,7 @@ function renderRev() {
   const mx = ranked[0].rate;
   rowsEl.innerHTML = ranked.map(x => `
     <div class="drop-row">
-      <div><b>${x.k}</b></div>
+      <div class="drop-info"><b>${x.k}</b></div>
       <div class="bar-wrap"><div class="bar-fill fill-${item.rar}" style="width:${Math.round(x.rate / mx * 100)}%"></div></div>
       <div class="r-${item.rar}">${(x.rate * 100).toFixed(1)}% (${x.hit}/${x.total})</div>
     </div>`).join('');
@@ -359,14 +357,14 @@ function renderDex() {
             <div class="card-header">
               ${thumbHtml(i.name)}
               <div>
-                <div class="r-${i.rar}" style="font-weight:700; font-size:1.05rem; font-family: var(--font-display); letter-spacing: 0.02em;">${i.name}</div>
+                <div class="dex-title r-${i.rar}">${i.name}</div>
                 <span class="badge bg-${i.rar}">${i.rar}</span>
               </div>
             </div>
-            <div style="margin-top:14px; color: var(--text-secondary); line-height:1.7;">
-              <div>🕒 <b style="color:var(--text-primary);">Время:</b> ${i.time}</div>
-              <div>🪝 <b style="color:var(--text-primary);">Наживка:</b> ${i.bait}</div>
-              <div>📊 <b style="color:var(--text-primary);">Поймано:</b> ${tot[u] || 0} раз</div>
+            <div class="dex-meta">
+              <div>🕒 <b>Время:</b> ${i.time}</div>
+              <div>🪝 <b>Наживка:</b> ${i.bait}</div>
+              <div>📊 <b>Поймано:</b> ${tot[u] || 0} раз</div>
             </div>
           </div>
           <div class="best-combo">🔥 <b>Топ:</b> ${bk}</div>
@@ -436,20 +434,24 @@ async function loadFromGoogleSheets() {
   return false;
 }
 
-document.addEventListener('mousemove', e => {
-  const card = e.target.closest('.card');
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-3px)`;
-  card.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
-  card.style.setProperty('--my', `${(y + 0.5) * 100}%`);
-});
-document.addEventListener('mouseout', e => {
-  const card = e.target.closest && e.target.closest('.card');
-  if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
-}, true);
+/* 3D-наклон карточек — только для устройств с мышью */
+const hasHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (hasHover) {
+  document.addEventListener('mousemove', e => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-3px)`;
+    card.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+    card.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+  });
+  document.addEventListener('mouseout', e => {
+    const card = e.target.closest && e.target.closest('.card');
+    if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+  }, true);
+}
 
 document.getElementById('selFish').innerHTML = DB
   .map(x => `<option value="${x.name}">${x.name} (${x.rar})</option>`).join('');
