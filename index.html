@@ -697,7 +697,11 @@ select:focus, input[type="text"]:focus {
 </div>
 
 <script>
-const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXiFLUMG-vxqP2_TuYsDuSuCxU2sZ1JNmVEgTq9rvwPjEqNcYDZ4bT8Tx_xkYtVjSCRKRPImVRwU0D/pub?gid=235959870&single=true&output=csv";
+/* ────────────────────────────────────────────────
+   Источник данных: только gviz (прямой эндпоинт Google).
+   Прокси не используются — они добавляют 1–3 минуты задержки.
+   gviz отдаёт CSV с корректными CORS-заголовками.
+   ──────────────────────────────────────────────── */
 const GVIZ_CSV_URL = "https://docs.google.com/spreadsheets/d/1Lams3uqXjDyT4N_I3q7oV47nAcgLt_XXVFzoXRvBUus/gviz/tq?tqx=out:csv&gid=235959870";
 
 const RAW = [
@@ -766,7 +770,7 @@ function renderCalc() {
 
   const pEl = document.getElementById('calcPills');
   const rEl = document.getElementById('calcRows');
-  if (!logs.length) { pEl.innerHTML = `<div class="stat-pill">⏳ Данные ещё не загружены — проверь публикацию таблицы.</div>`; rEl.innerHTML = ""; return; }
+  if (!logs.length) { pEl.innerHTML = `<div class="stat-pill">⏳ Данные ещё не загружены — проверь доступ к таблице.</div>`; rEl.innerHTML = ""; return; }
 
   const f = logs.filter(r =>
     r.t.toLowerCase() === t.toLowerCase() &&
@@ -929,37 +933,30 @@ function applyData(parsed, sourceLabel) {
   return true;
 }
 
-async function tryFetchCsv(url) {
-  const res = await fetch(url, { cache: "no-store" });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  const buf = await res.arrayBuffer();
-  let txt = new TextDecoder("utf-8").decode(buf);
-  let parsed = parseRawText(txt);
-  if (!parsed.length) {
-    txt = new TextDecoder("windows-1251").decode(buf);
-    parsed = parseRawText(txt);
-  }
-  return parsed;
-}
-
+/* ── Загрузка только через gviz ── */
 async function loadFromGoogleSheets() {
-  const attempts = [
-    { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(PUBLISHED_CSV_URL)}`, label: "через allorigins.win" },
-    { url: `https://api.cors.lol/?url=${encodeURIComponent(PUBLISHED_CSV_URL)}`, label: "через cors.lol" },
-    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(PUBLISHED_CSV_URL)}`, label: "через codetabs" },
-    { url: GVIZ_CSV_URL, label: "через gviz" }
-  ];
-  for (const a of attempts) {
-    try {
-      const parsed = await tryFetchCsv(a.url);
-      if (parsed.length) { applyData(parsed, a.label); return true; }
-    } catch (e) {
-      console.warn(`[${a.label}] не удалось:`, e.message);
+  try {
+    const res = await fetch(GVIZ_CSV_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const buf = await res.arrayBuffer();
+    let txt = new TextDecoder("utf-8").decode(buf);
+    let parsed = parseRawText(txt);
+    if (!parsed.length) {
+      txt = new TextDecoder("windows-1251").decode(buf);
+      parsed = parseRawText(txt);
     }
+    if (parsed.length) {
+      applyData(parsed, "через gviz");
+      return true;
+    }
+    console.warn("[gviz] пустой ответ");
+  } catch (e) {
+    console.warn("[gviz] не удалось:", e.message);
   }
   return false;
 }
 
+/* ── 3D-наклон карточек за курсором ── */
 document.addEventListener('mousemove', e => {
   const card = e.target.closest('.card');
   if (!card) return;
@@ -975,6 +972,7 @@ document.addEventListener('mouseout', e => {
   if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
 }, true);
 
+/* ── Инициализация ── */
 document.getElementById('selFish').innerHTML = DB
   .map(x => `<option value="${x.name}">${x.name} (${x.rar})</option>`).join('');
 
@@ -991,7 +989,7 @@ document.getElementById('selFish').innerHTML = DB
   const ok = await loadFromGoogleSheets();
   if (!ok && !logs.length) {
     document.getElementById('statusText').innerHTML =
-      '⚠️ Не удалось загрузить CSV ни одним способом. Проверь публикацию таблицы.';
+      '⚠️ Не удалось загрузить данные через gviz. Проверь, что таблица открыта по ссылке (Читатель).';
   }
   renderCalc(); renderRev(); renderDex();
   setInterval(loadFromGoogleSheets, 60_000);
