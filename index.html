@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рыбалка Вайфучан — Калькулятор и Справочник</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   Рыбалка Вайфучан — футуристическая тема
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg-deep: #06060d;
+  --bg-card: rgba(18, 18, 32, 0.55);
+  --bg-elevated: rgba(28, 28, 48, 0.72);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --text-primary: #f0eef8;
+  --text-secondary: #9a96b0;
+  --neon-pink: #ff6b9d;
+  --neon-purple: #b44dff;
+  --neon-cyan: #3ddbff;
+  --accent: #b44dff;
+  --accent-soft: rgba(180, 77, 255, 0.16);
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --common: #8e8e93;
+  --uncommon: #30d158;
+  --rare: #3ddbff;
+  --epic: #b44dff;
+  --legendary: #ffd60a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html { color-scheme: dark; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding: 0 20px 72px;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(180, 77, 255, 0.42), transparent 42%),
+    radial-gradient(circle at 82% 68%, rgba(255, 107, 157, 0.34), transparent 40%),
+    radial-gradient(circle at 58% 18%, rgba(61, 219, 255, 0.28), transparent 42%),
+    radial-gradient(circle at 40% 90%, rgba(180, 77, 255, 0.22), transparent 45%);
+  filter: blur(70px);
+  animation: auroraDrift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(180, 77, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 77, 255, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 45%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 45%, black 20%, transparent 80%);
+  pointer-events: none;
+  animation: gridDrift 40s linear infinite;
+}
+
+@keyframes auroraDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-4%, -3%) scale(1.08); }
+  100% { transform: translate(3%, 4%) scale(1.05); }
+}
+
+@keyframes gridDrift {
+  to { background-position: 56px 56px, 56px 56px; }
+}
+
+.container { max-width: 1080px; margin: 0 auto; position: relative; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 0 -20px 40px;
+  padding: 20px;
+  background: rgba(6, 6, 13, 0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-pink), var(--neon-cyan), transparent);
+  background-size: 200% 100%;
+  animation: borderFlow 6s linear infinite;
+}
+
+@keyframes borderFlow {
+  to { background-position: 200% 0; }
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+h1 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg,
+    #ffffff 0%,
+    #ffe0ec 15%,
+    var(--neon-pink) 30%,
+    var(--neon-purple) 50%,
+    var(--neon-cyan) 70%,
+    #ffffff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleShimmer 8s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(180, 77, 255, 0.35));
+}
+
+@keyframes titleShimmer {
+  to { background-position: 250% 0; }
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+}
+
+.tabs {
+  display: inline-flex;
+  background: rgba(18, 18, 32, 0.6);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass);
+  margin-bottom: 32px;
+  gap: 3px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: relative;
+}
+
+.tabs::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg,
+    rgba(180, 77, 255, 0.5),
+    rgba(255, 107, 157, 0.3),
+    rgba(61, 219, 255, 0.5),
+    rgba(180, 77, 255, 0.5));
+  background-size: 200% 100%;
+  animation: borderFlow 8s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 9px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.22s ease, background 0.22s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+.tab:hover { color: var(--text-primary); }
+
+.tab.active {
+  background: linear-gradient(135deg, var(--neon-purple), #8b2fe0);
+  color: #fff;
+  box-shadow:
+    0 4px 20px rgba(180, 77, 255, 0.55),
+    0 0 40px rgba(180, 77, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.tab:active { transform: scale(0.97); }
+
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-glass);
+  margin-bottom: 24px;
+  align-items: end;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.controls::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg,
+    rgba(180, 77, 255, 0.3),
+    transparent 40%,
+    transparent 60%,
+    rgba(61, 219, 255, 0.25));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 11px 15px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  border-radius: 13px;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.25s, background 0.2s;
+}
+
+select:hover, input[type="text"]:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+select:focus, input[type="text"]:focus {
+  border-color: var(--neon-purple);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 0 24px rgba(180, 77, 255, 0.3);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.alert-box {
+  background: rgba(255, 214, 10, 0.06);
+  border: 1px solid rgba(255, 214, 10, 0.22);
+  border-left: 3px solid var(--legendary);
+  padding: 15px 20px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  font-size: 0.88rem;
+  color: #ffe57f;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 30px rgba(255, 214, 10, 0.08);
+  animation: fadeUp 0.4s ease;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-pill {
+  background: var(--bg-card);
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.stat-pill:hover {
+  border-color: rgba(180, 77, 255, 0.4);
+  box-shadow: 0 0 22px rgba(180, 77, 255, 0.2);
+}
+
+.stat-pill b { color: var(--text-primary); font-weight: 700; }
+
+.drop-list { display: flex; flex-direction: column; gap: 9px; }
+
+.drop-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.drop-row:nth-child(1) { animation-delay: 0ms; }
+.drop-row:nth-child(2) { animation-delay: 20ms; }
+.drop-row:nth-child(3) { animation-delay: 40ms; }
+.drop-row:nth-child(4) { animation-delay: 60ms; }
+.drop-row:nth-child(5) { animation-delay: 80ms; }
+.drop-row:nth-child(6) { animation-delay: 100ms; }
+.drop-row:nth-child(7) { animation-delay: 120ms; }
+.drop-row:nth-child(8) { animation-delay: 140ms; }
+.drop-row:nth-child(9) { animation-delay: 160ms; }
+.drop-row:nth-child(10) { animation-delay: 180ms; }
+.drop-row:nth-child(11) { animation-delay: 200ms; }
+.drop-row:nth-child(12) { animation-delay: 220ms; }
+.drop-row:nth-child(13) { animation-delay: 240ms; }
+.drop-row:nth-child(14) { animation-delay: 260ms; }
+.drop-row:nth-child(15) { animation-delay: 280ms; }
+
+.drop-row::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--neon-purple), var(--neon-pink));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.drop-row:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(180, 77, 255, 0.3);
+  transform: translateX(4px);
+  box-shadow:
+    0 0 32px rgba(180, 77, 255, 0.18),
+    inset 0 0 20px rgba(180, 77, 255, 0.05);
+}
+
+.drop-row:hover::before { opacity: 1; }
+
+.bar-wrap {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg,
+    var(--neon-purple),
+    var(--neon-pink),
+    var(--neon-cyan),
+    var(--neon-purple));
+  background-size: 300% 100%;
+  animation: barShimmer 4s linear infinite;
+  box-shadow: 0 0 12px currentColor;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes barShimmer {
+  to { background-position: 300% 0; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+  perspective: 1200px;
+}
+
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.15s ease-out, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: cardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.card:nth-child(1)  { animation-delay: 0ms; }
+.card:nth-child(2)  { animation-delay: 40ms; }
+.card:nth-child(3)  { animation-delay: 80ms; }
+.card:nth-child(4)  { animation-delay: 120ms; }
+.card:nth-child(5)  { animation-delay: 160ms; }
+.card:nth-child(6)  { animation-delay: 200ms; }
+.card:nth-child(7)  { animation-delay: 240ms; }
+.card:nth-child(8)  { animation-delay: 280ms; }
+.card:nth-child(9)  { animation-delay: 320ms; }
+.card:nth-child(10) { animation-delay: 360ms; }
+.card:nth-child(11) { animation-delay: 400ms; }
+.card:nth-child(12) { animation-delay: 440ms; }
+.card:nth-child(13) { animation-delay: 480ms; }
+.card:nth-child(14) { animation-delay: 520ms; }
+.card:nth-child(15) { animation-delay: 560ms; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg,
+    rgba(255, 255, 255, 0.16),
+    transparent 35%,
+    transparent 65%,
+    rgba(180, 77, 255, 0.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+    rgba(180, 77, 255, 0.18) 0%,
+    transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card:hover::after { opacity: 1; }
+
+.card:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(180, 77, 255, 0.35);
+  box-shadow:
+    0 22px 60px rgba(180, 77, 255, 0.22),
+    0 0 0 1px rgba(180, 77, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.badge {
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  transition: box-shadow 0.25s;
+}
+
+.badge:hover { box-shadow: 0 0 14px currentColor; }
+
+.best-combo {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border-glass);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.best-combo b { color: var(--text-primary); }
+
+.fish-thumb {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(180, 77, 255, 0.15), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 8px;
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover .fish-thumb {
+  border-color: rgba(180, 77, 255, 0.4);
+  box-shadow: 0 0 24px rgba(180, 77, 255, 0.3);
+}
+
+.fish-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(180, 77, 255, 0.25));
+}
+
+.card-header {
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.r-Обычная  { color: var(--common); }
+.bg-Обычная { background: rgba(142,142,147,0.18); color: var(--common); }
+.fill-Обычная { background: var(--common); color: var(--common); }
+
+.r-Необычная  { color: var(--uncommon); }
+.bg-Необычная { background: rgba(48,209,88,0.16); color: var(--uncommon); }
+.fill-Необычная { background: var(--uncommon); color: var(--uncommon); }
+
+.r-Редкая  { color: var(--rare); }
+.bg-Редкая { background: rgba(61,219,255,0.14); color: var(--rare); }
+.fill-Редкая { background: var(--rare); color: var(--rare); }
+
+.r-Эпическая  { color: var(--epic); }
+.bg-Эпическая { background: rgba(180,77,255,0.16); color: var(--epic); }
+.fill-Эпическая { background: var(--epic); color: var(--epic); }
+
+.r-Легендарная  { color: var(--legendary); }
+.bg-Легендарная { background: rgba(255,214,10,0.14); color: var(--legendary); }
+.fill-Легендарная { background: var(--legendary); color: var(--legendary); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-purple), var(--neon-pink));
+  border-radius: 99px;
+  border: 2px solid var(--bg-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, header::after, .tabs::before,
+  h1, .bar-fill, .card, .drop-row, .panel.active, .tab {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Рыбалка Вайфучан — Гайд &amp; Калькулятор</h1>
+        <div class="subtitle" id="statusText">Загрузка данных из Google Sheets…</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab active" id="tCalc" onclick="setTab('calc')">🧮 По наживке</button>
+    <button type="button" class="tab" id="tRev" onclick="setTab('rev')">🎯 Где ловить рыбу</button>
+    <button type="button" class="tab" id="tDex" onclick="setTab('dex')">📖 Справочник (64)</button>
+  </div>
+
+  <div id="pCalc" class="panel active">
+    <div class="controls">
+      <div><label>Время суток</label>
+        <select id="selTime" onchange="renderCalc()">
+          <option value="Утро">🌅 Утро</option>
+          <option value="День">☀️ День</option>
+          <option value="Вечер">🌇 Вечер</option>
+          <option value="Ночь" selected>🌙 Ночь</option>
+        </select>
+      </div>
+      <div><label>Наживка</label>
+        <select id="selBait" onchange="renderCalc()">
+          <option value="Магнит" selected>🧲 Магнит</option>
+          <option value="Лунная приманка">🌙 Лунная приманка</option>
+          <option value="Криль">🦐 Криль</option>
+          <option value="Блесна">🪝 Блесна</option>
+          <option value="Креветка">🍤 Креветка</option>
+          <option value="Червь">🪱 Червь</option>
+          <option value="Мотыль">🦟 Мотыль</option>
+          <option value="Хлеб">🍞 Хлеб</option>
+          <option value="Корм для рыбок">🥫 Корм для рыбок</option>
+          <option value="Перламутровая">✨ Перламутровая</option>
+          <option value="Светлячок">💡 Светлячок</option>
+        </select>
+      </div>
+      <div><label>Прикормка</label>
+        <select id="selChum" onchange="renderCalc()">
+          <option value="Любая" selected>📊 Все прикормки</option>
+          <option value="Крупная">🥩 Крупная</option>
+          <option value="Пахучая">🧪 Пахучая</option>
+          <option value="Хлебная">🌾 Хлебная</option>
+          <option value="Без">🚫 Без прикормки</option>
+        </select>
+      </div>
+    </div>
+    <div id="hintBox" class="alert-box" style="display:none"></div>
+    <div id="calcPills" class="stats-bar"></div>
+    <div id="calcRows" class="drop-list"></div>
+  </div>
+
+  <div id="pRev" class="panel">
+    <div class="controls">
+      <div><label>Выбери нужную рыбу или сокровище (64 вида)</label>
+        <select id="selFish" onchange="renderRev()"></select>
+      </div>
+    </div>
+    <div id="revCard"></div>
+    <div id="revRows" class="drop-list" style="margin-top:16px;"></div>
+  </div>
+
+  <div id="pDex" class="panel">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+      <input type="text" id="qSearch" placeholder="Поиск по названию…" oninput="renderDex()" style="flex:1; min-width:200px;">
+      <select id="qRar" onchange="renderDex()" style="width:190px;">
+        <option value="Все">Все редкости</option>
+        <option value="Легендарная">🟡 Легендарная</option>
+        <option value="Эпическая">🟣 Эпическая</option>
+        <option value="Редкая">🔵 Редкая</option>
+        <option value="Необычная">🟢 Необычная</option>
+        <option value="Обычная">⚪ Обычная</option>
+      </select>
+    </div>
+    <div id="dexGrid" class="grid"></div>
+  </div>
+</div>
+
+<script>
+const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXiFLUMG-vxqP2_TuYsDuSuCxU2sZ1JNmVEgTq9rvwPjEqNcYDZ4bT8Tx_xkYtVjSCRKRPImVRwU0D/pub?gid=235959870&single=true&output=csv";
+const GVIZ_CSV_URL = "https://docs.google.com/spreadsheets/d/1Lams3uqXjDyT4N_I3q7oV47nAcgLt_XXVFzoXRvBUus/gviz/tq?tqx=out:csv&gid=235959870";
+
+const RAW = [
+  "Плотва|Обычная|Утро/день/вечер|Любая","Карась|Обычная|Любое|Любая",
+  "Уклейка|Обычная|Утро/день|Любая","Ёрш|Обычная|Любое|Любая",
+  "Густера|Обычная|Вечер/ночь|Любая","Елец|Обычная|Утро/вечер|Любая",
+  "Пескарь|Обычная|Утро/день|Любая","Ротан|Обычная|День/вечер|Любая",
+  "Краснопёрка|Обычная|День/вечер|Любая","Лягушка|Обычная|Утро/вечер|Любая",
+  "Щука|Необычная|Утро/вечер|Любая","Синец|Необычная|Утро/вечер|Любая",
+  "Язь|Необычная|Утро/вечер|Любая","Налим|Необычная|Ночь|Любая",
+  "Хариус|Необычная|Утро/вечер|Любая","Креветка|Необычная|Любое|Любая",
+  "Черепаха|Необычная|День/вечер|Любая","Краб|Необычная|Утро/вечер/Ночь|Любая",
+  "Ракушка|Необычная|Любое|Любая","Тропик|Необычная|Утро/день|Любая",
+  "Иглобрюх|Необычная|Любое|Любая","Шестиполосый Дистиход|Необычная|День|Любая",
+  "Нильский слоник|Необычная|Вечер/ночь|Любая","Карп|Редкая|Утро/вечер/Ночь|Любая",
+  "Микижа|Редкая|Утро/вечер|Любая","Жерех|Редкая|Утро/день|Любая",
+  "Карп кои|Редкая|Утро/день|Любая","Выдра|Редкая|Утро/день|Любая",
+  "Устрица|Редкая|Любое|Любая","Пиранья|Редкая|День|Любая",
+  "Осьминог|Редкая|Вечер/ночь|Любая","Лобстер|Редкая|Вечер/ночь|Любая",
+  "Павлинний басс|Редкая|День|Любая","Тетрадон мбу|Редкая|День/вечер|Любая",
+  "Кальмар|Редкая|Ночь|Любая","Медуза|Редкая|Вечер/ночь|Любая",
+  "Осётр|Эпическая|Утро/Ночь|Любая","Толстолобик|Эпическая|День|Любая",
+  "Нерка|Эпическая|Утро/вечер|Любая","Удильщик|Эпическая|Ночь|Любая",
+  "Акула|Эпическая|День/вечер|Любая","Тюлень|Эпическая|Утро/день|Любая",
+  "Кит|Эпическая|Утро/вечер/Ночь|Любая","Рыба-капля|Эпическая|Ночь|Любая",
+  "Крокодил|Эпическая|Вечер/ночь|Любая","Дельфин|Эпическая|Утро/день|Любая",
+  "Золотая рыбка|Эпическая|Утро/вечер|Любая","Мегалодон|Легендарная|День/вечер|Блесна",
+  "Речной дракон|Легендарная|Ночь|Лунная приманка","Голубой кит|Легендарная|Утро|Криль",
+  "Рыба-ктулху|Легендарная|Ночь|Лунная приманка","Консервная банка|Обычная|Любое|Любая",
+  "Носок|Обычная|Любое|Любая","Зонтик|Необычная|Любое|Любая",
+  "Ботинок|Необычная|Любое|Любая","Чей-то телефон|Редкая|Любое|Любая",
+  "Бутылка с запиской|Необычная|Любое|Любая","Серебряная монета|Редкая|Любое|Любая",
+  "Амфора|Редкая|День|Любая","Старый ключ|Редкая|Ночь|Любая",
+  "Якорь|Эпическая|Любое|Любая","Кольцо|Эпическая|Вечер|Любая",
+  "Корона|Легендарная|Любое|Магнит","Трезубец|Легендарная|Ночь|Магнит/Лунная приманка"
+];
+
+const DB = RAW.map(s => { const [name, rar, time, bait] = s.split('|'); return { name, rar, time, bait }; });
+const RMAP = {}; DB.forEach(x => RMAP[x.name.toLowerCase()] = x.rar);
+let logs = [];
+
+function thumbHtml(name) {
+  return `<div class="fish-thumb"><span>🐟</span><img src="img/${encodeURIComponent(name)}.webp" onload="this.previousElementSibling.remove()" onerror="this.remove()"></div>`;
+}
+
+function setTab(id) {
+  ['Calc','Rev','Dex'].forEach(k => {
+    document.getElementById('t'+k).classList.toggle('active', k.toLowerCase() === id);
+    document.getElementById('p'+k).classList.toggle('active', k.toLowerCase() === id);
+  });
+  if (id === 'rev') renderRev();
+  if (id === 'dex') renderDex();
+}
+
+function renderCalc() {
+  const t = document.getElementById('selTime').value;
+  const b = document.getElementById('selBait').value;
+  const c = document.getElementById('selChum').value;
+  const hb = document.getElementById('hintBox');
+  let h = "";
+  if (b === "Лунная приманка" && t !== "Ночь") h = "⚠️ <b>Лунная приманка</b> работает полноценно только <b>Ночью</b>.";
+  if (b === "Криль" && t !== "Утро") h = "⚠️ <b>Криль</b> предназначен для ловли <b>Утром</b> (Голубой кит, Тюлень).";
+  if (b === "Перламутровая" || b === "Светлячок") h = "💡 <b>Перламутровая</b> и <b>Светлячок</b> в текущей версии игры не дают бонуса (задуманы под Шайни).";
+  hb.style.display = h ? 'block' : 'none';
+  hb.innerHTML = h;
+
+  const pEl = document.getElementById('calcPills');
+  const rEl = document.getElementById('calcRows');
+  if (!logs.length) { pEl.innerHTML = `<div class="stat-pill">⏳ Данные ещё не загружены — проверь публикацию таблицы.</div>`; rEl.innerHTML = ""; return; }
+
+  const f = logs.filter(r =>
+    r.t.toLowerCase() === t.toLowerCase() &&
+    r.b.toLowerCase() === b.toLowerCase() &&
+    (c === "Любая" || r.c.toLowerCase() === c.toLowerCase())
+  );
+  if (!f.length) { pEl.innerHTML = `<div class="stat-pill">Замеров: <b>0</b> (попробуй выбрать «Все прикормки»)</div>`; rEl.innerHTML = ""; return; }
+
+  let ch = 0, sh = 0; const cnt = {};
+  f.forEach(r => { cnt[r.u] = (cnt[r.u] || 0) + 1; if (r.ch) ch++; if (r.sh) sh++; });
+
+  pEl.innerHTML = `
+    <div class="stat-pill">Выборка: <b>${f.length} забросов</b></div>
+    <div class="stat-pill">📦 Сундук: <b>${(ch / f.length * 100).toFixed(1)}%</b> (${ch})</div>
+    <div class="stat-pill">✨ Шайни: <b>${(sh / f.length * 100).toFixed(1)}%</b> (${sh})</div>
+  `;
+
+  const srt = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const mx = srt[0][1];
+  rEl.innerHTML = srt.map(([nm, n]) => {
+    const pct = (n / f.length * 100).toFixed(1);
+    const rar = RMAP[nm.toLowerCase()] || "Обычная";
+    const w = Math.round(n / mx * 100);
+    return `
+      <div class="drop-row">
+        <div><span class="badge bg-${rar}">${rar}</span> <b>${nm}</b></div>
+        <div class="bar-wrap"><div class="bar-fill fill-${rar}" style="width:${w}%"></div></div>
+        <div class="r-${rar}">${pct}% (${n})</div>
+      </div>`;
+  }).join('');
+}
+
+function renderRev() {
+  const item = DB.find(x => x.name === document.getElementById('selFish').value) || DB[0];
+  const cardEl = document.getElementById('revCard');
+  const rowsEl = document.getElementById('revRows');
+  const totalCaught = logs.filter(r => r.u.toLowerCase() === item.name.toLowerCase()).length;
+
+  cardEl.innerHTML = `
+    <div class="card">
+      <div class="card-header" style="margin-bottom:0">
+        ${thumbHtml(item.name)}
+        <div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+            <b class="r-${item.rar}" style="font-size:1.15rem">${item.name}</b>
+            <span class="badge bg-${item.rar}">${item.rar}</span>
+          </div>
+          <div style="margin-top:6px;">🕒 Время: <b>${item.time}</b> • 🪝 Наживка: <b>${item.bait}</b> • 📊 Поймано в логах: <b>${totalCaught} раз</b></div>
+        </div>
+      </div>
+    </div>`;
+
+  if (!logs.length) { rowsEl.innerHTML = `<div class="stat-pill">Данные ещё не загружены</div>`; return; }
+
+  const grp = {};
+  logs.forEach(r => {
+    const k = `${r.t} + ${r.b} (${r.c})`;
+    if (!grp[k]) grp[k] = { total: 0, hit: 0 };
+    grp[k].total++;
+    if (r.u.toLowerCase() === item.name.toLowerCase()) grp[k].hit++;
+  });
+  const ranked = Object.entries(grp).filter(([, v]) => v.hit > 0)
+    .map(([k, v]) => ({ k, hit: v.hit, total: v.total, rate: v.hit / v.total }))
+    .sort((a, b) => b.rate - a.rate || b.hit - a.hit);
+
+  if (!ranked.length) { rowsEl.innerHTML = `<div class="stat-pill">В загруженных логах этот вид пока не попадался</div>`; return; }
+
+  const mx = ranked[0].rate;
+  rowsEl.innerHTML = ranked.map(x => `
+    <div class="drop-row">
+      <div><b>${x.k}</b></div>
+      <div class="bar-wrap"><div class="bar-fill fill-${item.rar}" style="width:${Math.round(x.rate / mx * 100)}%"></div></div>
+      <div class="r-${item.rar}">${(x.rate * 100).toFixed(1)}% (${x.hit}/${x.total})</div>
+    </div>`).join('');
+}
+
+function renderDex() {
+  const q = document.getElementById('qSearch').value.toLowerCase().trim();
+  const rf = document.getElementById('qRar').value;
+  const tot = {}, grp = {};
+  logs.forEach(r => {
+    const u = r.u.toLowerCase();
+    tot[u] = (tot[u] || 0) + 1;
+    const k = `${r.t} + ${r.b} (${r.c})`;
+    if (!grp[k]) grp[k] = { total: 0, hits: {} };
+    grp[k].total++; grp[k].hits[u] = (grp[k].hits[u] || 0) + 1;
+  });
+  document.getElementById('dexGrid').innerHTML = DB
+    .filter(i => i.name.toLowerCase().includes(q) && (rf === "Все" || i.rar === rf))
+    .map(i => {
+      const u = i.name.toLowerCase();
+      let bk = "Загрузи данные", br = 0;
+      if (logs.length) {
+        bk = "Не поймано в логах";
+        for (const [k, v] of Object.entries(grp)) {
+          const hit = v.hits[u] || 0;
+          if (hit > 0 && (hit / v.total) > br) {
+            br = hit / v.total;
+            bk = `${k} — <b>${(br * 100).toFixed(1)}%</b> (${hit}/${v.total})`;
+          }
+        }
+      }
+      return `
+        <div class="card">
+          <div>
+            <div class="card-header">
+              ${thumbHtml(i.name)}
+              <div>
+                <div class="r-${i.rar}" style="font-weight:700">${i.name}</div>
+                <span class="badge bg-${i.rar}">${i.rar}</span>
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <div>🕒 <b>Время:</b> ${i.time}</div>
+              <div>🪝 <b>Наживка:</b> ${i.bait}</div>
+              <div>📊 <b>Поймано:</b> ${tot[u] || 0} раз</div>
+            </div>
+          </div>
+          <div class="best-combo">🔥 <b>Топ:</b> ${bk}</div>
+        </div>`;
+    }).join('');
+}
+
+function parseRawText(raw) {
+  const clean = raw.replace(/^\uFEFF/, '');
+  const lines = clean.split(/\r?\n/);
+  const out = [];
+  const validTimes = new Set(["утро", "день", "вечер", "ночь"]);
+  for (const ln0 of lines) {
+    const ln = ln0.trim();
+    if (!ln) continue;
+    let sep = ',';
+    if (ln.includes('\t')) sep = '\t';
+    else if (ln.includes(';')) sep = ';';
+    const c = ln.split(sep).map(x => x.trim().replace(/^"|"$/g, ''));
+    const t = c[0] || "";
+    const b = c[1] || "";
+    const chm = c[2] || "Без";
+    const u = c[3] || "";
+    const chestRaw = (c[4] || "").toLowerCase();
+    const shinyRaw = (c[6] || "").toLowerCase();
+    if (validTimes.has(t.toLowerCase()) && b && u) {
+      out.push({
+        t: t[0].toUpperCase() + t.slice(1).toLowerCase(),
+        b, c: chm || "Без", u,
+        ch: chestRaw === "true" || chestRaw === "1" || chestRaw === "истина",
+        sh: shinyRaw === "true" || shinyRaw === "1" || shinyRaw === "истина"
+      });
+    }
+  }
+  return out;
+}
+
+function applyData(parsed, sourceLabel) {
+  if (!parsed.length) return false;
+  logs = parsed;
+  try { localStorage.setItem('waifuchan_logs_v9', JSON.stringify(logs)); } catch (e) {}
+  document.getElementById('statusText').innerText = `✅ Загружено: ${logs.length} забросов (${sourceLabel})`;
+  renderCalc(); renderRev(); renderDex();
+  return true;
+}
+
+async function tryFetchCsv(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const buf = await res.arrayBuffer();
+  let txt = new TextDecoder("utf-8").decode(buf);
+  let parsed = parseRawText(txt);
+  if (!parsed.length) {
+    txt = new TextDecoder("windows-1251").decode(buf);
+    parsed = parseRawText(txt);
+  }
+  return parsed;
+}
+
+async function loadFromGoogleSheets() {
+  const attempts = [
+    { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(PUBLISHED_CSV_URL)}`, label: "через allorigins.win" },
+    { url: `https://api.cors.lol/?url=${encodeURIComponent(PUBLISHED_CSV_URL)}`, label: "через cors.lol" },
+    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(PUBLISHED_CSV_URL)}`, label: "через codetabs" },
+    { url: GVIZ_CSV_URL, label: "через gviz" }
+  ];
+  for (const a of attempts) {
+    try {
+      const parsed = await tryFetchCsv(a.url);
+      if (parsed.length) { applyData(parsed, a.label); return true; }
+    } catch (e) {
+      console.warn(`[${a.label}] не удалось:`, e.message);
+    }
+  }
+  return false;
+}
+
+document.addEventListener('mousemove', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-3px)`;
+  card.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+  card.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+});
+document.addEventListener('mouseout', e => {
+  const card = e.target.closest && e.target.closest('.card');
+  if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+}, true);
+
+document.getElementById('selFish').innerHTML = DB
+  .map(x => `<option value="${x.name}">${x.name} (${x.rar})</option>`).join('');
+
+(async function init() {
+  try {
+    const saved = localStorage.getItem('waifuchan_logs_v9');
+    if (saved) {
+      logs = JSON.parse(saved);
+      document.getElementById('statusText').innerText = `⚡ Из кэша: ${logs.length} забросов (обновление…)`;
+      renderCalc(); renderRev(); renderDex();
+    }
+  } catch (e) {}
+
+  const ok = await loadFromGoogleSheets();
+  if (!ok && !logs.length) {
+    document.getElementById('statusText').innerHTML =
+      '⚠️ Не удалось загрузить CSV ни одним способом. Проверь публикацию таблицы.';
+  }
+  renderCalc(); renderRev(); renderDex();
+  setInterval(loadFromGoogleSheets, 60_000);
+})();
+</script>
+</body>
+</html>
